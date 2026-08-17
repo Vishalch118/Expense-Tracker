@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Expense Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Get all expenses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses"
+      }
+    },
+    {
+      "name": "Get expense by id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/1"
+      }
+    },
+    {
+      "name": "Get expenses by category",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/expenses/category/Food"
+      }
+    },
+    {
+      "name": "Add expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/expenses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Groceries\",\n  \"amount\": 45.50,\n  \"category\": \"Food\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update expense",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/expenses/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Groceries\",\n  \"amount\": 50.00,\n  \"category\": \"Food\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete expense",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/expenses/1"
+      }
+    }
+  ]
+}
